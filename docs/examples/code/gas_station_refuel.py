@@ -43,20 +43,7 @@ def car(name, env, gas_station, station_tank):
     depleted, the car has to wait for the tank truck to arrive.
 
     """
-    car_tank_level = random.randint(*CAR_TANK_LEVEL)
-    print(f'{env.now:6.1f} s: {name} arrived at gas station')
-    with gas_station.request() as req:
-        # Request one of the gas pumps
-        yield req
-
-        # Get the required amount of fuel
-        fuel_required = CAR_TANK_SIZE - car_tank_level
-        yield station_tank.get(fuel_required)
-
-        # The "actual" refueling process takes some time
-        yield env.timeout(fuel_required / REFUELING_SPEED)
-
-        print(f'{env.now:6.1f} s: {name} refueled with {fuel_required:.1f}L')
+    pass
 
 
 def gas_station_control(env, station_tank):
@@ -74,12 +61,7 @@ def gas_station_control(env, station_tank):
 
 def tank_truck(env, station_tank):
     """Arrives at the gas station after a certain delay and refuels it."""
-    yield env.timeout(TANK_TRUCK_TIME)
-    amount = station_tank.capacity - station_tank.level
-    station_tank.put(amount)
-    print(
-        f'{env.now:6.1f} s: Tank truck arrived and refuelled station with {amount:.1f}L'
-    )
+    pass
 
 
 def car_generator(env, gas_station, station_tank):

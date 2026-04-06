@@ -39,29 +39,7 @@ def moviegoer(env, movie, num_tickets, theater):
     all remaining moviegoers to leave.
 
     """
-    with theater.counter.request() as my_turn:
-        # Wait until it's our turn or until the movie is sold out
-        result = yield my_turn | theater.sold_out[movie]
-
-        # Check if it's our turn or if movie is sold out
-        if my_turn not in result:
-            theater.num_renegers[movie] += 1
-            return
-
-        # Check if enough tickets left.
-        if theater.available[movie] < num_tickets:
-            # Moviegoer leaves after some discussion
-            yield env.timeout(0.5)
-            return
-
-        # Buy tickets
-        theater.available[movie] -= num_tickets
-        if theater.available[movie] < SELLOUT_THRESHOLD:
-            # Trigger the "sold out" event for the movie
-            theater.sold_out[movie].succeed()
-            theater.when_sold_out[movie] = env.now
-            theater.available[movie] = 0
-        yield env.timeout(1)
+    pass
 
 
 def customer_arrivals(env, theater):

@@ -76,8 +76,7 @@ class Put(Event, ContextManager['Put'], Generic[ResourceType]):
         method is called automatically.
 
         """
-        if not self.triggered:
-            self.resource.put_queue.remove(self)  # pyright: ignore
+        pass
 
 
 class Get(Event, ContextManager['Get'], Generic[ResourceType]):
@@ -127,8 +126,7 @@ class Get(Event, ContextManager['Get'], Generic[ResourceType]):
         method is called automatically.
 
         """
-        if not self.triggered:
-            self.resource.get_queue.remove(self)  # pyright: ignore
+        pass
 
 
 PutType = TypeVar('PutType', bound=Put)
@@ -180,7 +178,7 @@ class BaseResource(Generic[PutType, GetType]):
     @property
     def capacity(self) -> Union[float, int]:
         """Maximum capacity of the resource."""
-        return self._capacity
+        pass
 
     if TYPE_CHECKING:
 
@@ -188,13 +186,13 @@ class BaseResource(Generic[PutType, GetType]):
             """Request to put something into the resource and return a
             :class:`Put` event, which gets triggered once the request
             succeeds."""
-            return Put(self)
+            pass
 
         def get(self) -> Get:
             """Request to get something from the resource and return a
             :class:`Get` event, which gets triggered once the request
             succeeds."""
-            return Get(self)
+            pass
 
     else:
         put = BoundClass(Put)
@@ -221,22 +219,7 @@ class BaseResource(Generic[PutType, GetType]):
         calls :meth:`_do_put` to check if the conditions for the event are met.
         If :meth:`_do_put` returns ``False``, the iteration is stopped early.
         """
-
-        # Maintain queue invariant: All put requests must be untriggered.
-        # This code is not very pythonic because the queue interface should be
-        # simple (only append(), pop(), __getitem__() and __len__() are
-        # required).
-        idx = 0
-        while idx < len(self.put_queue):
-            put_event = self.put_queue[idx]
-            proceed = self._do_put(put_event)
-            if not put_event.triggered:
-                idx += 1
-            elif self.put_queue.pop(idx) != put_event:
-                raise RuntimeError('Put queue invariant violated')
-
-            if not proceed:
-                break
+        pass
 
     def _do_get(self, event: GetType) -> Optional[bool]:
         """Perform the *get* operation.
@@ -261,19 +244,4 @@ class BaseResource(Generic[PutType, GetType]):
         calls :meth:`_do_get` to check if the conditions for the event are met.
         If :meth:`_do_get` returns ``False``, the iteration is stopped early.
         """
-
-        # Maintain queue invariant: All get requests must be untriggered.
-        # This code is not very pythonic because the queue interface should be
-        # simple (only append(), pop(), __getitem__() and __len__() are
-        # required).
-        idx = 0
-        while idx < len(self.get_queue):
-            get_event = self.get_queue[idx]
-            proceed = self._do_get(get_event)
-            if not get_event.triggered:
-                idx += 1
-            elif self.get_queue.pop(idx) != get_event:
-                raise RuntimeError('Get queue invariant violated')
-
-            if not proceed:
-                break
+        pass

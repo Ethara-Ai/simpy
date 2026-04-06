@@ -35,15 +35,7 @@ def start_delayed(
     Raise a :exc:`ValueError` if ``delay <= 0``.
 
     """
-    if delay <= 0:
-        raise ValueError(f'delay(={delay}) must be > 0.')
-
-    def starter() -> Generator[Event, None, Process]:
-        yield env.timeout(delay)
-        proc = env.process(generator)
-        return proc
-
-    return env.process(starter())
+    pass
 
 
 def subscribe_at(event: Event) -> None:
@@ -55,16 +47,4 @@ def subscribe_at(event: Event) -> None:
     Raise a :exc:`RuntimeError` if ``event`` has already occurred.
 
     """
-    env = event.env
-    assert env.active_process is not None
-    subscriber = env.active_process
-
-    def signaller(signaller: Event, receiver: Process) -> ProcessGenerator:
-        result = yield signaller
-        if receiver.is_alive:
-            receiver.interrupt((signaller, result))
-
-    if event.callbacks is not None:
-        env.process(signaller(event, subscriber))
-    else:
-        raise RuntimeError(f'{event} has already terminated.')
+    pass

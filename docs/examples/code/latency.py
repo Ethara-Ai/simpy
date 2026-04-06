@@ -34,14 +34,13 @@ class Cable:
         self.store = simpy.Store(env)
 
     def latency(self, value):
-        yield self.env.timeout(self.delay)
-        self.store.put(value)
+        pass
 
     def put(self, value):
-        self.env.process(self.latency(value))
+        pass
 
     def get(self):
-        return self.store.get()
+        pass
 
 
 def sender(env, cable):

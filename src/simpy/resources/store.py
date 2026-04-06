@@ -90,26 +90,21 @@ class Store(base.BaseResource):
             self, item: Any
         ) -> StorePut:
             """Request to put *item* into the store."""
-            return StorePut(self, item)
+            pass
 
         def get(self) -> StoreGet:  # type: ignore[override]
             """Request to get an *item* out of the store."""
-            return StoreGet(self)
+            pass
 
     else:
         put = BoundClass(StorePut)
         get = BoundClass(StoreGet)
 
     def _do_put(self, event: StorePut) -> Optional[bool]:
-        if len(self.items) < self._capacity:
-            self.items.append(event.item)
-            event.succeed()
-        return None
+        pass
 
     def _do_get(self, event: StoreGet) -> Optional[bool]:
-        if self.items:
-            event.succeed(self.items.pop(0))
-        return None
+        pass
 
 
 class PriorityItem(NamedTuple):
@@ -147,15 +142,10 @@ class PriorityStore(Store):
     """
 
     def _do_put(self, event: StorePut) -> Optional[bool]:
-        if len(self.items) < self._capacity:
-            heappush(self.items, event.item)
-            event.succeed()
-        return None
+        pass
 
     def _do_get(self, event: StoreGet) -> Optional[bool]:
-        if self.items:
-            event.succeed(heappop(self.items))
-        return None
+        pass
 
 
 class FilterStore(Store):
@@ -187,7 +177,7 @@ class FilterStore(Store):
         ) -> FilterStoreGet:
             """Request to get an *item*, for which *filter* returns ``True``,
             out of the store."""
-            return FilterStoreGet(self, filter)
+            pass
 
     else:
         get = BoundClass(FilterStoreGet)
@@ -195,9 +185,4 @@ class FilterStore(Store):
     def _do_get(  # type: ignore[override]
         self, event: FilterStoreGet
     ) -> Optional[bool]:
-        for item in self.items:
-            if event.filter(item):
-                self.items.remove(item)
-                event.succeed(item)
-                break
-        return True
+        pass

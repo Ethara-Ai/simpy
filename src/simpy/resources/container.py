@@ -88,7 +88,7 @@ class Container(base.BaseResource):
     @property
     def level(self) -> ContainerAmount:
         """The current amount of the matter in the container."""
-        return self._level
+        pass
 
     if TYPE_CHECKING:
 
@@ -96,30 +96,20 @@ class Container(base.BaseResource):
             self, amount: ContainerAmount
         ) -> ContainerPut:
             """Request to put *amount* of matter into the container."""
-            return ContainerPut(self, amount)
+            pass
 
         def get(  # type: ignore[override]
             self, amount: ContainerAmount
         ) -> ContainerGet:
             """Request to get *amount* of matter out of the container."""
-            return ContainerGet(self, amount)
+            pass
 
     else:
         put = BoundClass(ContainerPut)
         get = BoundClass(ContainerGet)
 
     def _do_put(self, event: ContainerPut) -> Optional[bool]:
-        if self._capacity - self._level >= event.amount:
-            self._level += event.amount
-            event.succeed()
-            return True
-        else:
-            return None
+        pass
 
     def _do_get(self, event: ContainerGet) -> Optional[bool]:
-        if self._level >= event.amount:
-            self._level -= event.amount
-            event.succeed()
-            return True
-        else:
-            return None
+        pass

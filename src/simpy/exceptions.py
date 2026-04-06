@@ -32,4 +32,4 @@ class Interrupt(SimPyException):
     @property
     def cause(self) -> Optional[Any]:
         """The cause of the interrupt or ``None`` if no cause was provided."""
-        return self.args[0]
+        pass

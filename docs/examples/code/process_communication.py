@@ -56,10 +56,7 @@ class BroadcastPipe:
 
     def put(self, value):
         """Broadcast a *value* to all receivers."""
-        if not self.pipes:
-            raise RuntimeError('There are no output pipes.')
-        events = [store.put(value) for store in self.pipes]
-        return self.env.all_of(events)  # Condition event for all "events"
+        pass
 
     def get_output_conn(self):
         """Get a new output connection for this broadcast pipe.

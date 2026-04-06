@@ -157,11 +157,7 @@ class SortedQueue(list):
         Raise a :exc:`RuntimeError` if the queue is full.
 
         """
-        if self.maxlen is not None and len(self) >= self.maxlen:
-            raise RuntimeError('Cannot append event. Queue is full.')
-
-        super().append(item)
-        super().sort(key=lambda e: e.key)
+        pass
 
 
 class Resource(base.BaseResource):
@@ -193,34 +189,27 @@ class Resource(base.BaseResource):
     @property
     def count(self) -> int:
         """Number of users currently using the resource."""
-        return len(self.users)
+        pass
 
     if TYPE_CHECKING:
 
         def request(self) -> Request:
             """Request a usage slot."""
-            return Request(self)
+            pass
 
         def release(self, request: Request) -> Release:
             """Release a usage slot."""
-            return Release(self, request)
+            pass
 
     else:
         request = BoundClass(Request)
         release = BoundClass(Release)
 
     def _do_put(self, event: Request) -> None:
-        if len(self.users) < self.capacity:
-            self.users.append(event)
-            event.usage_since = self._env.now
-            event.succeed()
+        pass
 
     def _do_get(self, event: Release) -> None:
-        try:
-            self.users.remove(event.request)  # type: ignore
-        except ValueError:
-            pass
-        event.succeed()
+        pass
 
 
 class PriorityResource(Resource):
@@ -247,13 +236,13 @@ class PriorityResource(Resource):
 
         def request(self, priority: int = 0, preempt: bool = True) -> PriorityRequest:
             """Request a usage slot with the given *priority*."""
-            return PriorityRequest(self, priority, preempt)
+            pass
 
         def release(  # type: ignore[override]
             self, request: PriorityRequest
         ) -> Release:
             """Release a usage slot."""
-            return Release(self, request)
+            pass
 
     else:
         request = BoundClass(PriorityRequest)
@@ -274,17 +263,4 @@ class PreemptiveResource(PriorityResource):
     def _do_put(  # type: ignore[override]
         self, event: PriorityRequest
     ) -> None:
-        if len(self.users) >= self.capacity and event.preempt:
-            # Check if we can preempt another process
-            preempt = sorted(self.users, key=lambda e: e.key)[-1]
-            if preempt.key > event.key:
-                self.users.remove(preempt)
-                preempt.proc.interrupt(  # type: ignore
-                    Preempted(
-                        by=event.proc,
-                        usage_since=preempt.usage_since,
-                        resource=self,
-                    )
-                )
-
-        return super()._do_put(event)
+        pass

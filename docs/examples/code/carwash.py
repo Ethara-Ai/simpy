@@ -47,9 +47,7 @@ class Carwash:
     def wash(self, car):
         """The washing processes. It takes a ``car`` processes and tries
         to clean it."""
-        yield self.env.timeout(self.washtime)
-        pct_dirt = random.randint(50, 99)
-        print(f"Carwash removed {pct_dirt}% of {car}'s dirt.")
+        pass
 
 
 def car(env, name, cw):
@@ -60,14 +58,7 @@ def car(env, name, cw):
     leaves to never come back ...
 
     """
-    print(f'{name} arrives at the carwash at {env.now:.2f}.')
-    with cw.machine.request() as request:
-        yield request
-
-        print(f'{name} enters the carwash at {env.now:.2f}.')
-        yield env.process(cw.wash(name))
-
-        print(f'{name} leaves the carwash at {env.now:.2f}.')
+    pass
 
 
 def setup(env, num_machines, washtime, t_inter):

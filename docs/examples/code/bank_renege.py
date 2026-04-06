@@ -33,27 +33,7 @@ def source(env, number, interval, counter):
 
 def customer(env, name, counter, time_in_bank):
     """Customer arrives, is served and leaves."""
-    arrive = env.now
-    print(f'{arrive:7.4f} {name}: Here I am')
-
-    with counter.request() as req:
-        patience = random.uniform(MIN_PATIENCE, MAX_PATIENCE)
-        # Wait for the counter or abort at the end of our tether
-        results = yield req | env.timeout(patience)
-
-        wait = env.now - arrive
-
-        if req in results:
-            # We got to the counter
-            print(f'{env.now:7.4f} {name}: Waited {wait:6.3f}')
-
-            tib = random.expovariate(1.0 / time_in_bank)
-            yield env.timeout(tib)
-            print(f'{env.now:7.4f} {name}: Finished')
-
-        else:
-            # We reneged
-            print(f'{env.now:7.4f} {name}: RENEGED after {wait:6.3f}')
+    pass
 
 
 # Setup and start the simulation

@@ -35,16 +35,12 @@ SIM_TIME = WEEKS * 7 * 24 * 60  # Simulation time in minutes
 
 def time_per_part():
     """Return actual processing time for a concrete part."""
-    t = random.normalvariate(PT_MEAN, PT_SIGMA)
-    # The normalvariate can be negative, but we want only positive times.
-    while t <= 0:
-        t = random.normalvariate(PT_MEAN, PT_SIGMA)
-    return t
+    pass
 
 
 def time_to_failure():
     """Return time until next failure for a machine."""
-    return random.expovariate(BREAK_MEAN)
+    pass
 
 
 class Machine:
@@ -74,37 +70,11 @@ class Machine:
         Request a repairman when this happens.
 
         """
-        while True:
-            # Start making a new part
-            done_in = time_per_part()
-            while done_in:
-                start = self.env.now
-                try:
-                    # Working on the part
-                    yield self.env.timeout(done_in)
-                    done_in = 0  # Set to 0 to exit while loop.
-
-                except simpy.Interrupt:
-                    self.broken = True
-                    done_in -= self.env.now - start  # How much time left?
-
-                    # Request a repairman. This will preempt its "other_job".
-                    with repairman.request(priority=1) as req:
-                        yield req
-                        yield self.env.timeout(REPAIR_TIME)
-
-                    self.broken = False
-
-            # Part is done.
-            self.parts_made += 1
+        pass
 
     def break_machine(self):
         """Break the machine every now and then."""
-        while True:
-            yield self.env.timeout(time_to_failure())
-            if not self.broken:
-                # Only break the machine if it is currently working.
-                self.process.interrupt()
+        pass
 
 
 def other_jobs(env, repairman):
